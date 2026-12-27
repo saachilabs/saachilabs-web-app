@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0b2545;
+  --color-lake: #1e6fd9;
+  --color-aqua: #5bc0eb;
+  --color-mist: #f5f9fc;
+  --color-foam: #e8f3fb;
+  --color-beak: #f4a259;
+  --font-sans: var(--font-manrope);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-navy);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes wave-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.wave-drift { animation: wave-drift linear infinite; }
+
+@keyframes ripple-out {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0.45; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+.ripple-dot {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(91, 192, 235, 0.55) 0%, rgba(91, 192, 235, 0.15) 60%, transparent 70%);
+  animation: ripple-out 700ms ease-out forwards;
+}
+
+.ripple-surface {
+  --x: 50%;
+  --y: 50%;
+  background-image: radial-gradient(400px circle at var(--x) var(--y), rgba(91, 192, 235, 0.12), transparent 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wave-drift, .ripple-dot { animation: none !important; }
+}

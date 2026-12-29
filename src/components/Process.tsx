@@ -52,6 +52,7 @@ export default function Process() {
             const above = NODE_Y[i] < 100;
             return (
               <motion.div
+                data-reveal
                 key={s.title}
                 className="absolute w-44 -translate-x-1/2"
                 style={{ left: `${10 + i * 20}%`, top: `${NODE_Y[i] / 2}%` }}

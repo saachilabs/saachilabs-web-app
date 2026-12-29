@@ -73,6 +73,7 @@ export default function Hero() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:gap-12 lg:grid-cols-[1.1fr_1fr]">
         <motion.div
+          data-reveal
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -114,6 +115,7 @@ export default function Hero() {
             />
           ))}
           <motion.div
+            data-reveal
             className="absolute left-[38%] top-[62%] -translate-x-1/2 -translate-y-[80%]"
             initial={{ x: 220, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}

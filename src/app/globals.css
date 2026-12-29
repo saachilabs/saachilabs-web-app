@@ -48,5 +48,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .wave-drift, .ripple-dot { animation: none !important; }
+  .wave-drift, .ripple-dot, .animate-pulse { animation: none !important; }
 }

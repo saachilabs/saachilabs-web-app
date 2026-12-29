@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Search, PenTool, Hammer, Rocket, LifeBuoy } from "lucide-react";
 import Reveal, { SectionHeading } from "./Reveal";
 
@@ -17,6 +17,7 @@ const STAGES = [
 const NODE_Y = [47.5, 152.5, 47.5, 152.5, 47.5];
 
 export default function Process() {
+  const reduce = useReducedMotion();
   return (
     <section id="process" data-stream className="bg-white py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -41,7 +42,7 @@ export default function Process() {
               stroke="url(#river-grad)"
               strokeWidth="5"
               strokeLinecap="round"
-              initial={{ pathLength: 0 }}
+              initial={reduce ? false : { pathLength: 0 }}
               whileInView={{ pathLength: 1 }}
               viewport={{ once: true, margin: "-120px" }}
               transition={{ duration: 2.4, ease: "easeInOut" }}

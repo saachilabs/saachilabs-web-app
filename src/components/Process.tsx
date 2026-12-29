@@ -19,14 +19,14 @@ const NODE_Y = [47.5, 152.5, 47.5, 152.5, 47.5];
 export default function Process() {
   return (
     <section id="process" data-stream className="bg-white py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="How we work"
           title="A process that flows like a river"
           body="Clear stages, steady momentum and no rapids — you always know where your project is headed."
         />
 
-        <div className="relative mt-32 mb-16 hidden aspect-[5/1] md:block">
+        <div className="relative mt-32 mb-16 hidden aspect-[5/1] lg:block">
           <svg viewBox="0 0 1000 200" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
             <defs>
               <linearGradient id="river-grad" x1="0" x2="1">
@@ -75,7 +75,7 @@ export default function Process() {
           })}
         </div>
 
-        <ol className="relative mt-14 space-y-8 border-l-2 border-dashed border-aqua/50 pl-8 md:hidden">
+        <ol className="relative mt-14 space-y-8 border-l-2 border-dashed border-aqua/50 pl-8 lg:hidden">
           {STAGES.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.05}>
               <li className="relative">

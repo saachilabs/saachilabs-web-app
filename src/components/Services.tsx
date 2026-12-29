@@ -14,7 +14,7 @@ const SERVICES = [
 export default function Services() {
   return (
     <section id="services" data-stream className="bg-white py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Services"
           title="Everything that keeps your business flowing"

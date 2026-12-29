@@ -6,7 +6,7 @@ import SwanLogo from "./SwanLogo";
 export default function Products() {
   return (
     <section id="products" data-stream className="bg-mist py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading eyebrow="Products" title="Something new is taking shape" />
         <Reveal delay={0.1}>
           <div className="relative mt-12 overflow-hidden rounded-3xl border border-navy/[0.07] bg-white px-8 py-16 text-center shadow-[0_20px_45px_-25px_rgba(30,111,217,0.35)] md:py-20">

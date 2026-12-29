@@ -14,7 +14,7 @@ const SURFACE = [
 
 function Wake() {
   return (
-    <svg viewBox="0 0 260 80" className="absolute left-[86%] top-[72%] w-[200px] -translate-y-1/2 sm:w-[260px]" aria-hidden>
+    <svg viewBox="0 0 260 80" className="absolute left-[86%] top-[72%] w-[150px] -translate-y-1/2 sm:w-[260px]" aria-hidden>
       <defs>
         <linearGradient id="wake-fade" x1="0" x2="1">
           <stop offset="0" stopColor="#1e6fd9" stopOpacity="0.55" />
@@ -66,18 +66,18 @@ export default function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="top" className="relative overflow-hidden bg-gradient-to-b from-white via-mist to-foam pt-32 md:pt-40">
+    <section id="top" className="relative overflow-hidden bg-gradient-to-b from-white via-mist to-foam pt-28 sm:pt-32 md:pt-40">
       <WaterRipples />
       <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-aqua/15 blur-3xl" />
       <div className="pointer-events-none absolute -left-32 top-40 h-[380px] w-[380px] rounded-full bg-lake/10 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_1fr]">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:gap-12 lg:grid-cols-[1.1fr_1fr]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-lake/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-lake backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-lake/15 bg-white/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] sm:px-4 sm:text-xs sm:tracking-[0.18em] text-lake backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-aqua" /> IT products &amp; services for growing firms
           </span>
           <h1 className="mt-7 text-4xl font-extrabold leading-[1.08] tracking-tight text-navy sm:text-5xl lg:text-6xl">
@@ -102,7 +102,7 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        <div className="relative h-[320px] sm:h-[400px]">
+        <div className="relative -mt-4 h-[240px] sm:h-[340px] lg:mt-0 lg:h-[400px]">
           <div className="absolute left-1/2 top-[62%] h-24 w-[90%] -translate-x-1/2 rounded-[100%] bg-lake/10 blur-2xl" />
           {[0, 1, 2].map((i) => (
             <motion.div
@@ -125,8 +125,8 @@ export default function Hero() {
               animate={reduce ? undefined : { y: [0, -5, 0], rotate: [0, -1.2, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             >
-              <SwanLogo className="h-40 w-40 text-navy drop-shadow-[0_18px_25px_rgba(11,37,69,0.18)] sm:h-52 sm:w-52" />
-              <SwanLogo className="pointer-events-none absolute left-0 top-[-21%] h-40 w-40 origin-bottom scale-y-[-0.45] text-lake opacity-[0.12] blur-[1.5px] sm:h-52 sm:w-52" title="" />
+              <SwanLogo className="h-32 w-32 text-navy drop-shadow-[0_18px_25px_rgba(11,37,69,0.18)] sm:h-52 sm:w-52" />
+              <SwanLogo className="pointer-events-none absolute left-0 top-[-21%] h-32 w-32 origin-bottom scale-y-[-0.45] text-lake opacity-[0.12] blur-[1.5px] sm:h-52 sm:w-52" title="" />
             </motion.div>
           </motion.div>
         </div>

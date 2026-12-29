@@ -33,14 +33,14 @@ export default function Surface() {
   return (
     <section id="why" data-stream className="relative">
       <div className="bg-mist pb-16 pt-24 md:pt-32">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Why Saachi Labs"
             title="Like a swan: calm above, powerful below"
             body="What you see is a smooth, stress-free partnership. What makes it possible is serious engineering beneath the surface."
           />
           <p className="mt-12 text-xs font-semibold uppercase tracking-[0.2em] text-navy/45">Above the surface</p>
-          <div className="mt-6 grid gap-8 md:grid-cols-3">
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {ABOVE.map((a, i) => (
               <Reveal key={a.title} delay={i * 0.08}>
                 <Item {...a} />
@@ -56,9 +56,9 @@ export default function Surface() {
       </div>
 
       <div className="bg-gradient-to-b from-navy to-[#0e3a6b] pb-24 pt-12 md:pb-32">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-aqua/80">Below the surface</p>
-          <div className="mt-6 grid gap-8 md:grid-cols-3">
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {BELOW.map((b, i) => (
               <Reveal key={b.title} delay={i * 0.08}>
                 <Item {...b} light />

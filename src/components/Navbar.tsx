@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import SwanLogo from "./SwanLogo";
@@ -16,6 +16,7 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -26,7 +27,24 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab" || !headerRef.current) return;
+      const items = Array.from(headerRef.current.querySelectorAll<HTMLElement>("a[href], button")).filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && (active === first || !headerRef.current.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !headerRef.current.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     const onResize = () => window.innerWidth >= 768 && setOpen(false);
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -42,6 +60,7 @@ export default function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         solid ? "bg-white/90 shadow-[0_1px_0_rgba(11,37,69,0.06)] backdrop-blur-md" : "bg-transparent"
       }`}

@@ -17,7 +17,7 @@ export default function Contact() {
             <RippleButton href="mailto:hello@saachilabs.com" variant="light">
               <Mail className="h-4 w-4" /> hello@saachilabs.com
             </RippleButton>
-            <RippleButton href="#services" className="!bg-aqua !text-navy">
+            <RippleButton href="mailto:hello@saachilabs.com?subject=Discovery%20call" className="!bg-aqua !text-navy">
               Book a discovery call <ArrowRight className="h-4 w-4" />
             </RippleButton>
           </div>

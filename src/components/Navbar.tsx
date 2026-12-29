@@ -64,7 +64,7 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
+          <div className="hidden sm:block" onClick={() => setOpen(false)}>
             <RippleButton href="#contact" className="!px-5 !py-2.5">
               Let&apos;s talk
             </RippleButton>

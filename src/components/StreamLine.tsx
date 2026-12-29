@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Geometry = { width: number; height: number; d: string; nodes: { x: number; y: number }[] };
@@ -40,6 +40,7 @@ export default function StreamLine({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [geo, setGeo] = useState<Geometry | null>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end end"] });
+  const reduce = useReducedMotion();
   const progress = useSpring(scrollYProgress, { stiffness: 70, damping: 22, mass: 0.6 });
   const offset = useTransform(progress, (v) => `${Math.min(100, Math.max(0, v * 100))}%`);
 
@@ -80,7 +81,7 @@ export default function StreamLine({ children }: { children: ReactNode }) {
               stroke="url(#stream-grad)"
               strokeWidth="2.5"
               strokeLinecap="round"
-              style={{ pathLength: progress }}
+              style={{ pathLength: reduce ? 1 : progress }}
             />
             {geo.nodes.map((n, i) => (
               <g key={i}>
@@ -89,10 +90,10 @@ export default function StreamLine({ children }: { children: ReactNode }) {
               </g>
             ))}
           </svg>
-          <motion.div
+          {!reduce && <motion.div
             className="absolute left-0 top-0 h-3.5 w-3.5 rounded-full bg-aqua shadow-[0_0_0_6px_rgba(91,192,235,0.25),0_0_24px_6px_rgba(30,111,217,0.45)]"
             style={{ offsetPath: `path("${geo.d}")`, offsetDistance: offset, offsetRotate: "0deg" }}
-          />
+          />}
         </div>
       )}
     </div>

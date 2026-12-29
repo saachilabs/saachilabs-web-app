@@ -13,6 +13,7 @@ const SURFACE = [
 ];
 
 function Wake() {
+  const reduce = useReducedMotion();
   return (
     <svg viewBox="0 0 260 80" className="absolute left-[86%] top-[72%] w-[150px] -translate-y-1/2 sm:w-[260px]" aria-hidden>
       <defs>
@@ -30,7 +31,7 @@ function Wake() {
           strokeWidth={i === 2 ? 1 : 1.6}
           strokeLinecap="round"
           strokeDasharray={i === 2 ? "3 9" : undefined}
-          initial={{ pathLength: 0, opacity: 0 }}
+          initial={reduce ? false : { pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 1 }}
           transition={{ duration: 2.4, delay: 0.4 + i * 0.15, ease: "easeOut" }}
         />
@@ -40,6 +41,7 @@ function Wake() {
 }
 
 function WakeUnderline() {
+  const reduce = useReducedMotion();
   return (
     <svg viewBox="0 0 400 24" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-4 w-full" aria-hidden>
       <defs>
@@ -54,7 +56,7 @@ function WakeUnderline() {
         stroke="url(#wake-grad)"
         strokeWidth="4"
         strokeLinecap="round"
-        initial={{ pathLength: 0 }}
+        initial={reduce ? false : { pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={{ duration: 1.6, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
       />

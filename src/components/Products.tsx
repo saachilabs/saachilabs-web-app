@@ -1,41 +1,30 @@
-import { ArrowUpRight, Workflow, BarChart3, Anchor } from "lucide-react";
-import { RippleCard } from "./Ripple";
+import { Bell } from "lucide-react";
+import { RippleButton } from "./Ripple";
 import Reveal, { SectionHeading } from "./Reveal";
-
-const PRODUCTS = [
-  { icon: Workflow, name: "Saachi Flow", tag: "Workflow automation", body: "Connect your tools and automate approvals, hand-offs and notifications without code." },
-  { icon: BarChart3, name: "Saachi Insight", tag: "Analytics", body: "Live dashboards that bring finance, ops and sales data into one clear view." },
-  { icon: Anchor, name: "Saachi Harbor", tag: "Client portal", body: "A secure, branded portal for sharing documents, invoices and project updates." },
-];
+import SwanLogo from "./SwanLogo";
 
 export default function Products() {
   return (
     <section id="products" data-stream className="bg-mist py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading
-          eyebrow="Products"
-          title="Ready-made tools, tuned for your team"
-          body="Products we build and maintain, so you can start fast and customise as you grow."
-        />
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {PRODUCTS.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.08}>
-              <RippleCard className="h-full !p-8">
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-white">
-                    <p.icon className="h-6 w-6" />
-                  </div>
-                  <span className="rounded-full bg-foam px-3 py-1 text-xs font-semibold text-lake">{p.tag}</span>
-                </div>
-                <h3 className="mt-6 text-xl font-bold text-navy">{p.name}</h3>
-                <p className="mt-2 leading-relaxed text-navy/65">{p.body}</p>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-lake">
-                  Learn more <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </RippleCard>
-            </Reveal>
-          ))}
-        </div>
+        <SectionHeading eyebrow="Products" title="Something new is taking shape" />
+        <Reveal delay={0.1}>
+          <div className="relative mt-12 overflow-hidden rounded-3xl border border-navy/[0.07] bg-white px-8 py-16 text-center shadow-[0_20px_45px_-25px_rgba(30,111,217,0.35)] md:py-20">
+            <div className="pointer-events-none absolute -bottom-24 left-1/2 h-48 w-[80%] -translate-x-1/2 rounded-[100%] bg-aqua/20 blur-3xl" />
+            <SwanLogo className="relative mx-auto h-16 w-16 text-navy" />
+            <span className="relative mt-6 inline-flex items-center gap-2 rounded-full bg-foam px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-lake">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-aqua" /> Coming soon
+            </span>
+            <p className="relative mx-auto mt-5 max-w-xl text-lg leading-relaxed text-navy/65">
+              We&apos;re building our first Saachi Labs products. Be the first to hear when they launch.
+            </p>
+            <div className="relative mt-8 flex justify-center">
+              <RippleButton href="mailto:hello@saachilabs.com?subject=Notify%20me%20about%20Saachi%20Labs%20products">
+                <Bell className="h-4 w-4" /> Notify me
+              </RippleButton>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

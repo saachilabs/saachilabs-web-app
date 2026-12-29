@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Saachi Labs — swan logo options</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#f5f9fc;color:#0b2545}
+  h1{font-size:28px;margin:40px 48px 4px;font-weight:800}
+  .sub{margin:0 48px 28px;color:#0b254599}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;padding:0 48px 48px}
+  .card{background:#fff;border:1px solid #0b254512;border-radius:18px;overflow:hidden}
+  .tile{height:200px;display:flex;align-items:center;justify-content:center}
+  .tile.dark{background:#0b2545;height:120px}
+  .tile svg{width:150px;height:150px}
+  .tile.dark svg{width:80px;height:80px}
+  .lock{display:flex;align-items:center;gap:8px;padding:16px 18px;border-top:1px solid #0b254510}
+  .lock svg{width:34px;height:34px}
+  .lock b{font-size:17px}.lock span{color:#1e6fd9;font-weight:500}
+  .meta{padding:0 18px 18px}
+  .meta h3{margin:0 0 4px;font-size:16px}.meta p{margin:0;font-size:13px;line-height:1.5;color:#0b2545a0}
+  .num{display:inline-block;background:#e8f3fb;color:#1e6fd9;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;margin-bottom:8px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="swan">
+      <path d="M30 80c0 13 18 19 40 17.5 19-1.3 34-11 39.5-30-8 5.5-18 6-26 2.5 8-6 12.5-14.5 11-24-8 12.5-22.5 19-38.5 20.5C45 67.5 35.5 71 30 80z"/>
+      <path d="M45 74c10-13 12-27 4.5-37.5C44 29 35 27.5 32.5 33" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+      <circle cx="33" cy="31" r="6.2"/>
+    </g>
+    <path id="beak" d="M28 28.5 15.5 34.5l13 1.8z" fill="#F4A259"/>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5bc0eb"/><stop offset="1" stop-color="#1e6fd9"/></linearGradient>
+    <clipPath id="circ"><circle cx="60" cy="60" r="54"/></clipPath>
+  </defs>
+</svg>
+<template id="l1"><svg viewBox="0 0 120 120"><g style="color:var(--c,#0b2545)" fill="currentColor"><use href="#swan"/></g><use href="#beak"/></svg></template>
+<template id="l2"><svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M33 31c7-8 21-4 18 10-2 10-12 17-12 29 0 16 22 22 44 18 14-2.5 24-12 25-25-9 6-20 6.5-30 3-11-4-20-2-26 5" stroke="var(--c,#1e6fd9)" stroke-width="4.5"/><path d="M60 80c14 1 27-3 34-10" stroke="var(--c,#1e6fd9)" stroke-opacity=".45" stroke-width="3"/><circle cx="34" cy="33" r="1.8" fill="var(--c,#1e6fd9)" stroke="none"/><path d="M31 32l-12 4" stroke="#F4A259" stroke-width="4.5"/><path d="M18 106c7-5 14-5 21 0s14 5 21 0 14-5 21 0 14 5 21 0" stroke="#5bc0eb" stroke-width="3.5"/></svg></template>
+<template id="l3"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="var(--bg,#0b2545)"/><g clip-path="url(#circ)"><path d="M0 92c12-6 24-6 36 0s24 6 36 0 24-6 36 0 24 6 36 0v40H0z" fill="#1e6fd9"/><path d="M0 102c12-5 24-5 36 0s24 5 36 0 24-5 36 0 24 5 36 0v30H0z" fill="#5bc0eb"/></g><g transform="translate(14 12) scale(.8)" fill="#fff" style="color:#fff"><use href="#swan"/><use href="#beak"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#5bc0eb" stroke-opacity=".35" stroke-width="2"/></svg></template>
+<template id="l4"><svg viewBox="0 0 120 120"><polygon points="34,82 72,98 50,97" fill="var(--n,#0b2545)"/><polygon points="34,82 110,66 72,98" fill="#1e6fd9"/><polygon points="56,72 96,42 110,66" fill="#5bc0eb"/><polygon points="56,72 110,66 34,82" fill="#3b95ec"/><polygon points="36,82 44,44 54,42 54,74" fill="var(--n,#0b2545)"/><polygon points="44,44 38,30 50,28 54,42" fill="var(--n2,#163d6e)"/><polygon points="38,30 24,37 40,37" fill="#F4A259"/></svg></template>
+<template id="l5"><svg viewBox="0 0 120 120"><path d="M60 6C60 6 102 50 102 76a42 42 0 0 1-84 0C18 50 60 6 60 6z" fill="url(#drop)"/><g transform="translate(22 30) scale(.62)" fill="#fff" style="color:#fff"><use href="#swan"/><use href="#beak"/></g><path d="M30 96c6-4 12-4 18 0s12 4 18 0 12-4 18 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/></svg></template>
+
+<h1>Saachi Labs — swan logo options</h1>
+<p class="sub">Each shown large, on the dark brand navy, and as a navbar lockup with the wordmark.</p>
+<div class="grid" id="grid"></div>
+<script>
+const opts=[
+ ["l1","Classic silhouette","Solid navy swan with an orange beak and raised wing. Timeless and simple; reads well at small sizes."],
+ ["l2","Monoline flow","One continuous stroke from head to tail over a wave line. Light, modern, and leans hardest into ‘flow’."],
+ ["l3","Lake badge","White swan inside a navy circle with layered waves. Works as an app icon, favicon or social avatar."],
+ ["l4","Geometric facets","Low-poly triangles in the brand blues. Signals engineering precision and a tech-forward feel."],
+ ["l5","Water droplet","White swan floating inside a water drop. Blends the swan and water ideas into a single mark."],
+];
+const g=document.getElementById('grid');
+opts.forEach(([id,name,desc],i)=>{
+  const t=document.getElementById(id).innerHTML;
+  const dark=id==='l1'?t.replace('var(--c,#0b2545)','#ffffff'):id==='l2'?t.replaceAll('var(--c,#1e6fd9)','#ffffff'):id==='l3'?t.replace('var(--bg,#0b2545)','#123561'):id==='l4'?t.replaceAll('var(--n,#0b2545)','#ffffff').replace('var(--n2,#163d6e)','#e8f3fb'):t;
+  g.insertAdjacentHTML('beforeend',`<div class="card"><div class="tile">${t}</div><div class="tile dark">${dark}</div>
+  <div class="lock">${t}<b>Saachi <span>Labs</span></b></div><div class="meta"><span class="num">Option ${i+1}</span><h3>${name}</h3><p>${desc}</p></div></div>`);
+});
+</script>
+</body></html>
